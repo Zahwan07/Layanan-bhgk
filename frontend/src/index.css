@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+@layer base {
+    :root {
+        --background: 210 40% 98%;
+        --foreground: 222 47% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        --primary: 225 52% 27%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 210 40% 96%;
+        --secondary-foreground: 225 52% 20%;
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 19% 35%;
+        --accent: 42 97% 54%;
+        --accent-foreground: 40 100% 5%;
+        --destructive: 0 74% 42%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 214 32% 91%;
+        --input: 214 32% 85%;
+        --ring: 225 52% 27%;
+        --chart-1: 225 52% 27%;
+        --chart-2: 42 97% 54%;
+        --chart-3: 199 89% 39%;
+        --chart-4: 173 80% 32%;
+        --chart-5: 0 74% 42%;
+        --radius: 0.5rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    ::selection {
+        background: #fcb617;
+        color: #1a1300;
+    }
+}
+
+.bhgk-grid-bg {
+    background-image:
+        linear-gradient(rgba(33, 52, 104, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(33, 52, 104, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.fade-up {
+    animation: fadeUp 0.5s ease-out both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-paper {
+    font-family: "Liberation Serif", "Times New Roman", Times, serif;
+    color: #111;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
