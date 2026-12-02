@@ -11,7 +11,7 @@ from fastapi.responses import Response
 from openpyxl import Workbook
 from pydantic import BaseModel
 
-import backend.notify as notify
+import letters
 import notify
 from core import (db, new_id, now_iso, get_settings, get_object, log_activity, add_history, current_member,
                   require_admin, effective_role, ROLES, RANK, IN_ENV, STATUSES, TYPE_LABEL, EMAIL_RE, DEFAULT_SETTINGS)
@@ -300,9 +300,9 @@ async def list_templates(app_type: str, _: dict = Depends(require_admin)):
         raise HTTPException(status_code=404)
     versions = await db.templates.find({"type": app_type}, {"_id": 0, "content": 0}).sort("version", -1).to_list(100)
     tpl = await active_template(app_type)
-    used = await asyncio.to_thread(notify.template_variables, bytes(tpl["content"]))
+    used = await asyncio.to_thread(letters.template_variables, bytes(tpl["content"]))
     mapping = (await get_settings())["template_mapping"].get(app_type, {})
-    known = notify.VARIABLES[app_type]
+    known = letters.VARIABLES[app_type]
     variables = [{"name": k, "label": v, "used": k in used} for k, v in known.items()]
     placeholders = [{"name": p, "connected": p in known or mapping.get(p) in known, "mapped_to": mapping.get(p)}
                     for p in sorted(used)]
@@ -321,7 +321,7 @@ async def upload_template(app_type: str, file: UploadFile = File(...), label: st
     if len(content) > 10 * 1024 * 1024:
         raise HTTPException(status_code=400, detail="Ukuran template maksimal 10 MB")
     try:
-        await asyncio.to_thread(notify.template_variables, content)
+        await asyncio.to_thread(letters.template_variables, content)
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Template tidak valid: {str(e)[:200]}")
     last = await db.templates.find_one({"type": app_type}, {"_id": 0, "version": 1}, sort=[("version", -1)])
@@ -359,7 +359,7 @@ async def preview_template(tpl_id: str, _: dict = Depends(require_admin)):
     tpl = await db.templates.find_one({"id": tpl_id})
     if not tpl:
         raise HTTPException(status_code=404)
-    return await render_letter(tpl["type"], notify.SAMPLE[tpl["type"]],
+    return await render_letter(tpl["type"], letters.SAMPLE[tpl["type"]],
                                {"reg_no": "BHGK-CONTOH-0000", "created_at": now_iso()}, "json", tpl)
 
 
@@ -371,7 +371,7 @@ class MappingIn(BaseModel):
 async def save_mapping(app_type: str, body: MappingIn, member: dict = Depends(require_admin)):
     if app_type not in TYPE_LABEL:
         raise HTTPException(status_code=404)
-    known = notify.VARIABLES[app_type]
+    known = letters.VARIABLES[app_type]
     clean = {k: v for k, v in body.mapping.items() if re.match(r"^\w{1,60}$", k) and v in known}
     await db.settings.update_one({"id": "site"}, {"$set": {f"template_mapping.{app_type}": clean}})
     await log_activity(actor(member), "Ubah pemetaan variabel template", TYPE_LABEL[app_type])
