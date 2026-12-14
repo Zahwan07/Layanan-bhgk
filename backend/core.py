@@ -6,6 +6,7 @@ import secrets
 import logging
 from datetime import datetime, timezone
 
+import certifi
 import requests
 from fastapi import Depends, HTTPException
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -14,7 +15,9 @@ from pymongo import ReturnDocument
 from clerk_auth import require_user
 
 logger = logging.getLogger("bhgk")
-client = AsyncIOMotorClient(os.environ["MONGO_URL"])
+_mongo_url = os.environ["MONGO_URL"]
+_mongo_kwargs = {"tlsCAFile": certifi.where()} if _mongo_url.startswith("mongodb+srv://") else {}
+client = AsyncIOMotorClient(_mongo_url, **_mongo_kwargs)
 db = client[os.environ["DB_NAME"]]
 
 STATUSES = {
