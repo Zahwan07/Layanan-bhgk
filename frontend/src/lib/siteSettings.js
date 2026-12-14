@@ -5,7 +5,7 @@ export const FALLBACK_SETTINGS = {
   instansi_name: "Balai Hidrolika dan Geoteknik Keairan",
   instansi_short: "BHGK",
   parent_name: "Kementerian Pekerjaan Umum",
-  logo: "",
+  logo: "/images/logo.webp",
   max_upload_mb: 5,
   doc_requirements: { kl: [], pkl: [] },
   service_days: [0, 1, 2, 3, 4],

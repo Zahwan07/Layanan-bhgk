@@ -113,7 +113,7 @@ DEFAULT_SETTINGS = {
     "instansi_name": "Balai Hidrolika dan Geoteknik Keairan",
     "instansi_short": "BHGK",
     "parent_name": "Kementerian Pekerjaan Umum",
-    "logo": "",
+    "logo": "/images/logo.webp",
     "address": "[Alamat lengkap BHGK]",
     "phone": "[Nomor telepon kantor]",
     "contact_email": "[Email resmi BHGK]",
