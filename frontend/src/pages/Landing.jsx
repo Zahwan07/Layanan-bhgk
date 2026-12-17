@@ -62,9 +62,9 @@ export default function Landing() {
             <h2 className="mt-3 text-2xl sm:text-3xl font-bold text-[#213468] tracking-tight">Pilih jenis permohonan Anda</h2>
           </div>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <ServiceCard to="/ajukan/kunjungan" icon={FlaskConical} eyebrow="Layanan 01" title="Kunjungan Laboratorium" cta="Ajukan Kunjungan" testid="service-card-kunjungan" delay="0.05s"
+            <ServiceCard to="/ajukan/kunjungan" icon={FlaskConical} title="Kunjungan Laboratorium" cta="Ajukan Kunjungan" testid="service-card-kunjungan" delay="0.05s"
               desc="Layanan permohonan kunjungan laboratorium bagi sekolah, perguruan tinggi, maupun instansi yang ingin mengenal fasilitas, teknologi, peralatan, dan kegiatan pengujian di BHGK." />
-            <ServiceCard to="/ajukan/pkl" icon={GraduationCap} eyebrow="Layanan 02" title="Praktik Kerja Lapangan (PKL)" cta="Ajukan Praktik Kerja Lapangan" testid="service-card-pkl" delay="0.15s"
+            <ServiceCard to="/ajukan/pkl" icon={GraduationCap} title="Praktik Kerja Lapangan (PKL)" cta="Ajukan Praktik Kerja Lapangan" testid="service-card-pkl" delay="0.15s"
               desc="Layanan permohonan Praktik Kerja Lapangan bagi mahasiswa yang ingin memperoleh pengalaman dan pembelajaran langsung di lingkungan BHGK." />
           </div>
         </div>
