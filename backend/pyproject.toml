@@ -1,2 +1,26 @@
+[project]
+name = "bhgk-backend"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.110.1",
+    "uvicorn==0.25.0",
+    "starlette==0.37.2",
+    "python-dotenv==1.2.4",
+    "python-multipart==0.0.34",
+    "motor==3.7.1",
+    "pymongo==4.18.2",
+    "dnspython==2.9.2",
+    "docxtpl==0.20.2",
+    "python-docx==1.2.0",
+    "reportlab==5.1.2",
+    "openpyxl==3.1.5",
+    "PyJWT==2.15.1",
+    "cryptography==50.0.2",
+    "requests==2.34.2",
+    "certifi>=2024.0.0",
+    "tzdata==2026.6",
+]
+
 [tool.vercel]
 entrypoint = "server:app"
