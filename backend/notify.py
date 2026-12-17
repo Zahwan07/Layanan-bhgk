@@ -1,4 +1,5 @@
 import os
+import ssl
 import asyncio
 import smtplib
 from email.message import EmailMessage
@@ -23,18 +24,25 @@ def wa_configured() -> bool:
 
 
 def _send_email(to: str, subject: str, body: str):
+    host = os.environ["SMTP_HOST"].strip().strip('"')
+    sender = os.environ["SMTP_FROM"].strip().strip('"')
+    user = os.environ.get("SMTP_USER", "").strip().strip('"')
+    password = os.environ.get("SMTP_PASSWORD", "").strip()
+    port = int((os.environ.get("SMTP_PORT") or "587").strip().strip('"'))
     msg = EmailMessage()
-    msg["From"], msg["To"], msg["Subject"] = os.environ["SMTP_FROM"], to, subject
+    msg["From"], msg["To"], msg["Subject"] = sender, to, subject
     msg.set_content(body)
-    port = int(os.environ.get("SMTP_PORT") or 587)
+    ctx = ssl.create_default_context()
     if port == 465:
-        server = smtplib.SMTP_SSL(os.environ["SMTP_HOST"], port, timeout=20)
+        server = smtplib.SMTP_SSL(host, port, timeout=20, context=ctx)
     else:
-        server = smtplib.SMTP(os.environ["SMTP_HOST"], port, timeout=20)
-        server.starttls()
+        server = smtplib.SMTP(host, port, timeout=20)
+        server.ehlo()
+        server.starttls(context=ctx)
+        server.ehlo()
     with server:
-        if os.environ.get("SMTP_USER"):
-            server.login(os.environ["SMTP_USER"], os.environ.get("SMTP_PASSWORD", ""))
+        if user:
+            server.login(user, password)
         server.send_message(msg)
 
 
