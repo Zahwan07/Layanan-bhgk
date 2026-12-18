@@ -30,7 +30,7 @@ export default function Landing() {
   return (
     <div data-testid="landing-page">
       <section className="relative bg-[#213468] text-white overflow-hidden">
-        <img src="/images/hero1.jpg" alt="Aliran air pada struktur bangunan hidrolika" className="absolute inset-0 h-full w-full object-cover opacity-30 lg:left-1/2 lg:w-1/2 lg:opacity-100" />
+        <img src="/images/bhgk.png" alt="Aliran air pada struktur bangunan hidrolika" className="absolute inset-0 h-full w-full object-cover opacity-30 lg:left-1/2 lg:w-1/2 lg:opacity-100" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#213468] via-[#213468]/95 to-[#213468]/40 lg:via-[#213468] lg:to-transparent" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 lg:py-32">
           <div className="max-w-2xl fade-up">
